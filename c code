@@ -1,0 +1,34 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char name[30];
+    int age;
+
+    // Writing into file
+    fp = fopen("student.txt", "w");
+
+    printf("Enter name: ");
+    scanf("%s", name);
+
+    printf("Enter age: ");
+    scanf("%d", &age);
+
+    fprintf(fp, "%s %d", name, age);
+
+    fclose(fp);
+
+    // Reading from file
+    fp = fopen("student.txt", "r");
+
+    fscanf(fp, "%s %d", name, &age);
+
+    printf("\nStudent Details\n");
+    printf("Name: %s\n", name);
+    printf("Age: %d\n", age);
+
+    fclose(fp);
+
+    return 0;
+}
